@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四則演算</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="calculator">
+        <h1>四則演算</h1>
+
+        <p>2つの数値を入力してください。</p>
+
+        <div class="input-group">
+            <label for="number1">1つ目の数値</label>
+            <input type="number" id="number1" placeholder="数値を入力">
+        </div>
+
+        <div class="input-group">
+            <label for="number2">2つ目の数値</label>
+            <input type="number" id="number2" placeholder="数値を入力">
+        </div>
+
+        <div class="buttons">
+            <button onclick="calculate('add')">足し算</button>
+            <button onclick="calculate('subtract')">引き算</button>
+            <button onclick="calculate('multiply')">掛け算</button>
+            <button onclick="calculate('divide')">割り算</button>
+        </div>
+
+        <div id="result">ここに計算結果が表示されます。</div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
