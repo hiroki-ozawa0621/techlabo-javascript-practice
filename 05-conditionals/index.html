@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>条件分岐の練習</title>
+</head>
+<body>
+  <h1>条件分岐の練習</h1>
+
+  <h2>数値の判定</h2>
+  <input type="number" id="num" placeholder="数値を入力">
+  <button onclick="checkNumber()">判定する</button>
+  <p id="numResult"></p>
+
+  <h2>曜日の判定</h2>
+  <select id="day">
+    <option value="mon">mon</option>
+    <option value="tue">tue</option>
+    <option value="wed">wed</option>
+    <option value="other">other</option>
+  </select>
+  <button onclick="checkDay()">表示する</button>
+  <p id="dayResult"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
