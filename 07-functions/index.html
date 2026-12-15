@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>関数とスコープの練習</title>
+</head>
+<body>
+
+    <h1>関数とスコープの練習</h1>
+
+    <section>
+        <h2>2倍にする</h2>
+        <input type="number" id="number" placeholder="数値を入力">
+        <button onclick="showDouble()">計算する</button>
+        <p id="doubleResult"></p>
+    </section>
+
+    <section>
+        <h2>自己紹介</h2>
+        <input type="text" id="name" placeholder="名前を入力">
+        <input type="number" id="age" placeholder="年齢を入力">
+        <button onclick="showIntroduction()">作成する</button>
+        <p id="introduceResult"></p>
+    </section>
+
+    <section>
+        <h2>スコープの確認</h2>
+        <button onclick="checkScope()">確認する</button>
+        <p id="scopeResult"></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
