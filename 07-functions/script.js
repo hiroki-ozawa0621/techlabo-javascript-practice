@@ -35,6 +35,7 @@ function testScope() {
 
 // 確認するボタンの処理
 function checkScope() {
+    testScope();
     try {
         console.log(localMessage);
     } catch (e) {
