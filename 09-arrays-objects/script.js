@@ -45,25 +45,24 @@ const cart = [
     { name: "鉛筆", price: 100 }
 ];
 
-let total = 0;
+// 合計金額を計算する関数
+const calcTotal = (items) => {
+    let total = 0;
 
-for (let item of cart) {
-    total += item.price;
-}
+    for (const item of items) {
+        total += item.price;
+    }
 
-showResult(`合計金額は ${total}円です。`);
+    return total;
+};
 
+// 最初の合計金額を表示
+showResult(`合計金額は ${calcTotal(cart)}円です。`);
 
 // 商品を追加して配列の変化を確認する
 cart.push({ name: "定規", price: 150 });
 
 showResult(`商品の数: ${cart.length}個`);
 
-// 追加後の合計金額を計算する
-total = 0;
-
-for (let item of cart) {
-    total += item.price;
-}
-
-showResult(`追加後の合計金額は ${total}円です。`);
+// 追加後の合計金額を表示
+showResult(`追加後の合計金額は ${calcTotal(cart)}円です。`);
