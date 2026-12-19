@@ -44,15 +44,10 @@ document.getElementById("btn-sort").addEventListener("click", () => {
 
 // 商品名で検索
 document.getElementById("btn-search").addEventListener("click", () => {
-    const found = products.find(p => p.name.includes(search.value.trim()));
-
-    if (!found) {
-        render([]);
-        return;
-    }
-
-    render([found]);
+    const found = products.filter(p => p.name.includes(search.value.trim()));
+    render(found);
 });
+
 
 // 最初にすべての商品を表示
 render(products);
