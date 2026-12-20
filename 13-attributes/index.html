@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>画像ギャラリー</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    figure { margin: 0 0 1rem; }
+    #main { width: 480px; max-width: 100%; border-radius: 8px; display: block; }
+    figcaption { color: #555; margin-top: .5rem; }
+    .thumbs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .thumb { width: 90px; border: 3px solid transparent; border-radius: 6px; cursor: pointer; }
+    .thumb.active { border-color: #3498db; }
+    .link { display: inline-block; padding: .5rem 1rem; background: #3498db; color: #fff; border-radius: 6px; text-decoration: none; }
+    .link.is-disabled { background: #bbb; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <h1>画像ギャラリー</h1>
+
+  <figure>
+    <img id="main" src="https://placehold.co/480x300?text=Select+a+photo" alt="画像を選んでください">
+    <figcaption id="caption">サムネイルをクリックしてください</figcaption>
+  </figure>
+
+  <div class="thumbs">
+    <img class="thumb" src="https://placehold.co/90x60/e74c3c/fff?text=1" data-src="https://placehold.co/480x300/e74c3c/fff?text=Photo+1" data-caption="1枚目：赤い写真">
+    <img class="thumb" src="https://placehold.co/90x60/27ae60/fff?text=2" data-src="https://placehold.co/480x300/27ae60/fff?text=Photo+2" data-caption="2枚目：緑の写真">
+    <img class="thumb" src="https://placehold.co/90x60/2980b9/fff?text=3" data-src="https://placehold.co/480x300/2980b9/fff?text=Photo+3" data-caption="3枚目：青い写真">
+  </div>
+
+  <a id="open-link" class="link is-disabled" href="#" target="_blank">画像をリンクで開く</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
