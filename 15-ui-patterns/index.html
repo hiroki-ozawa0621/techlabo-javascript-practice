@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tech laboカフェ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header" id="header">
+    <a class="logo" href="#top">tech laboカフェ</a>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#about">お店について</a></li>
+        <li><a class="nav-link" href="#menu">メニュー</a></li>
+        <li><a class="nav-link" href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>コードとコーヒーの店</h1>
+      <p>学習の合間に、ほっと一息。</p>
+      <button class="button" id="modal-open" type="button">ご予約・お問い合わせ</button>
+    </section>
+
+    <section class="section" id="about">
+      <h2>お店について</h2>
+      <p>tech laboカフェは、プログラミングを学ぶ人のためのカフェです。電源と Wi-Fi を全席に用意しています。</p>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>メニュー</h2>
+      <p>ブレンドコーヒー 400円 ／ カフェラテ 480円 ／ チーズケーキ 600円</p>
+    </section>
+
+    <section class="section" id="access">
+      <h2>アクセス</h2>
+      <p>〇〇駅 北口から徒歩 3 分。営業時間は 10:00〜18:00 です。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>&copy; tech laboカフェ</small>
+  </footer>
+
+  <!-- モーダル（最初は見えない） -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content">
+      <h2 id="modal-title">ご予約・お問い合わせ</h2>
+      <p>お席のご予約は、お電話で受け付けています。</p>
+      <p class="modal-tel">受付時間 10:00〜18:00</p>
+      <button class="button" id="modal-close" type="button">閉じる</button>
+    </div>
+  </div>
+</body>
+</html>

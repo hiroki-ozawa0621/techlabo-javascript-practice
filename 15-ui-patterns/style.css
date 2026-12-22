@@ -1,0 +1,216 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* ページ内リンクでなめらかに移動する */
+  scroll-padding-top: 60px;  /* ヘッダーの高さぶん、止まる位置を下げる */
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* モーダルが開いている間は、後ろのページをスクロールさせない */
+body.is-modal-open {
+  overflow: hidden;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  color: #6f4e37;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-link {
+  color: #333;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #6f4e37;
+}
+
+/* ===== ハンバーガーボタン（PC では隠す） ===== */
+.hamburger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hamburger-bar {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 2px;
+  background: #333;
+  transition: top 0.3s, transform 0.3s, opacity 0.3s;
+}
+
+.hamburger-bar:nth-child(1) { top: 14px; }
+.hamburger-bar:nth-child(2) { top: 21px; }
+.hamburger-bar:nth-child(3) { top: 28px; }
+
+/* 開いているとき：3 本線を × にする */
+.header.is-open .hamburger-bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.header.is-open .hamburger-bar:nth-child(2) { opacity: 0; }
+.header.is-open .hamburger-bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* ===== スマホ：メニューをヘッダーの下に隠しておく ===== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    /* 閉じているとき：見えない・押せない */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  }
+
+  /* 開いているとき */
+  .header.is-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 14px 20px;
+    border-top: 1px solid #eee;
+  }
+}
+
+/* ===== 本文 ===== */
+.hero {
+  padding: 80px 20px;
+  background: #f6efe6;
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 8px;
+  color: #6f4e37;
+}
+
+.button {
+  margin-top: 24px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #6f4e37;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.section h2 {
+  margin-bottom: 16px;
+  color: #6f4e37;
+}
+
+.footer {
+  padding: 24px;
+  background: #6f4e37;
+  color: #fff;
+  text-align: center;
+}
+
+/* ===== モーダル ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* 閉じているとき：見えない・押せない */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* 開いているとき */
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.modal-content h2 {
+  margin-bottom: 12px;
+  color: #6f4e37;
+}
+
+.modal-tel {
+  color: #777;
+  font-size: 0.9rem;
+}
