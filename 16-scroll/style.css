@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  background: #fff;
+  transition: box-shadow 0.3s;
+}
+
+/* スクロールしたとき：影を付ける */
+.header.is-scrolled {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  color: #6f4e37;
+  font-weight: bold;
+}
+
+/* ===== 本文 ===== */
+.hero {
+  padding: 100px 20px;
+  background: #f6efe6;
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 8px;
+  color: #6f4e37;
+}
+
+.section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+.section-number {
+  color: #d4a373;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.section h2 {
+  margin: 8px 0 16px;
+  color: #6f4e37;
+}
+
+.footer {
+  padding: 24px;
+  background: #6f4e37;
+  color: #fff;
+  text-align: center;
+}
+
+/* ===== ふわっと表示 ===== */
+/* 最初：透明で、少し下にずらしておく */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+/* 画面に入ったとき：元の位置に、はっきり表示する */
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== トップへ戻るボタン ===== */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #6f4e37;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  /* 最初：見えない・押せない */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* スクロールしたとき */
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== 動きを減らす設定の人には、動かさずに表示する ===== */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
