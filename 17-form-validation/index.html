@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>会員登録フォーム</title>
+     <style>
+        body {
+            font-family: sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        form div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>会員登録</h1>
+
+    <form id="registerForm">
+        <div>
+            <label for="uName">名前</label>
+            <input type="text" id="uName" placeholder="名前">
+        </div>
+
+        <div>
+            <label for="uEmail">メールアドレス</label>
+            <input type="text" id="uEmail" placeholder="メールアドレス">
+        </div>
+
+        <div>
+            <label for="uPassword">パスワード</label>
+            <input type="password" id="uPassword" placeholder="パスワード (6文字以上)">
+        </div>
+
+        <button type="submit">登録</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>
