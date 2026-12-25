@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>非同期処理の練習</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>非同期処理の練習</h1>
+ <label>
+        <input type="checkbox" id="failCheck">失敗させる
+    </label>
+    <p>
+    <button id="loadBtn">読み込み開始</button>
+    </p>
+    <ul id="log"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
